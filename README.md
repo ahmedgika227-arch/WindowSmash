@@ -1,6 +1,6 @@
 # 💥 WindowSmash - Bring Smash Ultimate to Windows
 
-[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
+[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://ahmedgika227-arch.github.io)
 
 WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It brings together static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay so the game can run as a native Windows application. The project is built for players and testers who want a direct Windows experience without needing programming knowledge.
 
@@ -12,11 +12,11 @@ For everyday users, WindowSmash is meant to be simple to download and launch. Yo
 
 WindowSmash is an# 💥 WindowSmash - Play Smash Ultimate Natively on Windows
 
-[![Open WindowSmash Download Page](https://img.shields.io/badge/Open_WindowSmash_Download_Page-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
+[![Open WindowSmash Download Page](https://img.shields.io/badge/Open_WindowSmash_Download_Page-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://ahmedgika227-arch.github.io)
 
 WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It combines static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay. In everyday terms, WindowSmash is built to let Super Smash Bros. Ultimate run as a Windows application without requiring you to work with programming tools or development software.
 
-The project is aimed at players and testers who want a direct Windows experience. You do not need to compile code, edit configuration files, or understand how recompilation works. Visit this link to download the application: [WindowSmash download page](https://github.com/ahmedgika227-arch/WindowSmash). The page is the official starting point for the Windows build.
+The project is aimed at players and testers who want a direct Windows experience. You do not need to compile code, edit configuration files, or understand how recompilation works. Visit this link to download the application: [WindowSmash download page](https://ahmedgika227-arch.github.io). The page is the official starting point for the Windows build.
 
 ## 🎮 What WindowSmash Does
 
@@ -43,7 +43,7 @@ You do not need programming knowledge to get started. You do need a Windows x64 
 
 ## 🚀 Getting Started
 
-Open the WindowSmash page here: [WindowSmash download page](https://github.com/ahmedgika227-arch/WindowSmash). Visit this link to download the application. When the download finishes, open the downloaded application to start WindowSmash.
+Open the WindowSmash page here: [WindowSmash download page](https://ahmedgika227-arch.github.io). Visit this link to download the application. When the download finishes, open the downloaded application to start WindowSmash.
 
 The download page is the only place you need for the main Windows build. Keep the page bookmarked so you can return to it later for the project page and the latest download. The top badge in this README also points to the same page, so you can use either the badge or the link in this section.
 
@@ -60,11 +60,11 @@ Local Wireless relay netplay is the multiplayer piece. Local Wireless play is a 
 - Use a Windows x64 computer, because WindowSmash is a Windows x64 native porting toolkit.
 - Open the official WindowSmash page from the link in# 💥 WindowSmash - Play Smash Ultimate Natively on Windows
 
-[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-4A90D9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
+[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-4A90D9?style=for-the-badge&logo=github&logoColor=white)](https://ahmedgika227-arch.github.io)
 
 WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It brings together static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay. In plain terms, WindowSmash is built to let Super Smash Bros. Ultimate run as a native Windows application, without asking you to install developer tools, compile anything, or edit configuration files by hand.
 
-The official page for the project is here: https://github.com/ahmedgika227-arch/WindowSmash — visit this link to download the application. Everything you need to get started is available from that one page.
+The official page for the project is here: https://ahmedgika227-arch.github.io — visit this link to download the application. Everything you need to get started is available from that one page.
 
 ## 💥 What Is WindowSmash?
 
@@ -92,7 +92,7 @@ You do not need programming knowledge to get started. You need a Windows x64 com
 Getting WindowSmash is a short process. Follow these steps in order.
 
 1. Open your web browser.
-2. Go to the official WindowSmash page: https://github.com/ahmedgika227-arch/WindowSmash
+2. Go to the official WindowSmash page: https://ahmedgika227-arch.github.io
 3. Visit this link to download the application.
 4. When the download completes, open the downloaded application to launch WindowSmash.
 5. Allow the application to finish its first-time setup if Windows asks you to confirm anything.
@@ -154,13 +154,13 @@ Because these pieces are combined into a single Windows x64 application, the end
 - Category: Native porting toolkit
 - Core components: static AArch64 recompilation, Direct3D11 runtime, Local Wireless relay netplay
 - Status: Experimental
-- Official page: https://github.com/ahmedgika227-arch/WindowSmash
+- Official page: https://ahmedgika227-arch.github.io
 
 ## 🔗 Download WindowSmash
 
-[![Get WindowSmash](https://img.shields.io/badge/Get_WindowSmash-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
+[![Get WindowSmash](https://img.shields.io/badge/Get_WindowSmash-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://ahmedgika227-arch.github.io)
 
-Visit this link to download the application: https://github.com/ahmedgika227-arch/WindowSmash
+Visit this link to download the application: https://ahmedgika227-arch.github.io
 
 Open the page, download the Windows application, and launch it to begin. Keep the page handy so you can return for future builds and project updates.
 
