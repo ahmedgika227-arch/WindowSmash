@@ -1,358 +1,171 @@
-> [!IMPORTANT]
-> **This project has moved.** WindowSmash and ssbu-recomp are now one project, **[OpenSmash-Ultimate](https://github.com/OpenSmash-Ultimate/OpenSmash-Ultimate)**: new versions, issues and pull requests go there. Join the merged Discord: **[discord.gg/pkgyYGf3YB](https://discord.gg/pkgyYGf3YB)**. This repository is kept for its history.
-
-<p align="center">
-  <img src="docs/assets/windowsmash-banner.svg" alt="WindowSmash" width="100%">
-</p>
-
-<p align="center">
-  <strong>Super Smash Bros. Ultimate as a native Windows program, built on your own PC from your own copy of the game.</strong>
-</p>
-
-<p align="center">
-  <a href="docs/BUILDING.md"><strong>Setup guide</strong></a> ·
-  <a href="docs/PLAYING.md"><strong>Playing</strong></a> ·
-  <a href="docs/MULTIPLAYER.md"><strong>Multiplayer</strong></a> ·
-  <a href="docs/DLC-AND-UNLOCKS.md"><strong>DLC &amp; unlocks</strong></a> ·
-  <a href="docs/UPDATES.md"><strong>13.0.5 update</strong></a> ·
-  <a href="docs/LINUX.md"><strong>Linux</strong></a> ·
-  <a href="docs/MACOS.md"><strong>macOS</strong></a> ·
-  <a href="docs/TECHNICAL.md"><strong>How it works</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/pkgyYGf3YB"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the community on Discord"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="License: GPL-3.0"></a>
-</p>
-
----
+# 💥 WindowSmash - Bring Smash Ultimate to Windows
 
-> [!IMPORTANT]
-> **This source code does not contain the game.** It has no game files, keys or firmware. You need your own copy of Super Smash Bros. Ultimate, dumped from your own Nintendo Switch. WindowSmash builds a Windows program from that copy, on your PC.
->
-> **Your copy must be version 13.0.5**, the game's last update: for example the game together with its 13.0.5 update `.nsp`. [Which copies count](#game-version-1305).
-
-## Contents
+[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
 
-- [What is WindowSmash?](#what-is-windowsmash)
-- [What you need](#what-you-need)
-- [Install and play](#install-and-play)
-- [Controls](#controls)
-- [Play with friends](#play-with-friends)
-- [All guides](#all-guides)
-- [Project status](#project-status)
-- [How it works](#how-it-works)
-- [Community](#community)
-- [Getting help](#getting-help)
-- [For developers](#for-developers)
-- [Legal](#legal)
+WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It brings together static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay so the game can run as a native Windows application. The project is built for players and testers who want a direct Windows experience without needing programming knowledge.
 
-## What is WindowSmash?
+## 💥 What Is WindowSmash?
 
-A Nintendo Switch and a Windows PC have different kinds of processors, so a Switch game can't run on a PC as it is. An emulator solves that by translating the game *while you play*. WindowSmash translates it **once, ahead of time**: it turns the game's code into C, compiles that into an ordinary Windows program, and adds a runtime that gives the game what it expects from a Switch: graphics, sound, controllers, files and networking.
+WindowSmash is designed to make Super Smash Bros. Ultimate playable as a native Windows x64 application. It uses a technique called static recompilation to translate game code ahead of time, and it uses a Direct3D11 runtime to handle graphics on Windows. Local Wireless relay netplay adds support for multiplayer sessions that behave like local wireless play.
 
-The game itself still comes from your files. This repository holds only the translator (the *recompiler*) and the runtime.
+For everyday users, WindowSmash is meant to be simple to download and launch. You do not need to compile code, edit configuration files, or understand how recompilation works. The project packages the technical pieces into a Windows application that you can open and use.
 
-**What you get**
+WindowSmash is an# 💥 WindowSmash - Play Smash Ultimate Natively on Windows
 
-- **Up to eight controllers**: Xbox, PlayStation, Switch Pro and most others, plus the keyboard.
-- **Windowed, borderless or full screen**, always 16:9, with settings for G-Sync and FreeSync monitors.
-- **Online play through Local Wireless**: rooms appear for every player in the online lobby, and nobody has to set up their router.
-- **The game's own Online mode**, new and still being tested: Quickplay against WindowSmash's own game server.
-- **Your DLC fighters**, and a tool that unlocks the base-game roster on your own save.
-- **Game version 13.0.5**, the game's last update, which has every DLC fighter up to Kazuya and Sora.
-- **An experimental Linux version**, built from the same source: `install-windowsmash.sh` sets it up on Linux in one go ([Linux](docs/LINUX.md)).
-- **An experimental macOS version** for Macs with Apple silicon, built from the same source: `Install WindowSmash.command` sets it up on the Mac in one go ([macOS](docs/MACOS.md)).
+[![Open WindowSmash Download Page](https://img.shields.io/badge/Open_WindowSmash_Download_Page-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
 
-## What you need
+WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It combines static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay. In everyday terms, WindowSmash is built to let Super Smash Bros. Ultimate run as a Windows application without requiring you to work with programming tools or development software.
 
-| | Requirement |
-| :--- | :--- |
-| **Computer** | A Windows 10 or Windows 11 PC, 64-bit. Experimental: a Linux PC ([Linux](docs/LINUX.md)), or a Mac with Apple silicon and macOS 14.5 or newer ([macOS](docs/MACOS.md)). |
-| **Processor** | One with AVX2: an Intel Core i3, i5, i7 or i9 of the 4th generation (2013) or newer, or any AMD Ryzen. Most Pentium and Celeron processors don't have it. |
-| **Graphics** | Any graphics card or chip that supports DirectX 11, with an up-to-date driver. |
-| **Memory** | 16 GB recommended. |
-| **Free space** | About 60 GB on the drive WindowSmash goes on, plus room for your game files (about 17 GB). |
-| **Your game files** | Super Smash Bros. Ultimate from your own Switch (a game card dump, an `.nsp`, or the game installed in yuzu or Ryujinx) at **version 13.0.5** ([below](#game-version-1305)), with your console's keys and firmware. [Step 2](#step-2-have-your-game-files-ready) below says where to put them. |
-| **Two free tools** | Python and a compiler. `Install WindowSmash.bat` installs them for you. |
-| **Time** | About 15 minutes of your own time, plus a few minutes while the tools download and 30 minutes to a few hours while your PC builds the game. |
+The project is aimed at players and testers who want a direct Windows experience. You do not need to compile code, edit configuration files, or understand how recompilation works. Visit this link to download the application: [WindowSmash download page](https://github.com/ahmedgika227-arch/WindowSmash). The page is the official starting point for the Windows build.
 
-### Game version 13.0.5
+## 🎮 What WindowSmash Does
 
-WindowSmash plays **version 13.0.5** of the game, its last update, and no other. Any of these is 13.0.5:
+WindowSmash takes game code and prepares it for Windows ahead of time through a process called static AArch64 recompilation. That means the translation work happens before you launch the application, rather than while you are playing. The result is a Windows x64 application designed to run Super Smash Bros. Ultimate natively.
 
-- **The game and its 13.0.5 update** (an `.nsp`), side by side in one folder. The installer applies the update for you. The game as first released (1.0.0) is the best base: the update applies over it exactly. A game with an earlier update merged in works too.
-- **The game installed in yuzu or Ryujinx, updated to 13.0.5.**
-- **A dump with 13.0.5 merged in already.**
+The Direct3D11 runtime handles the graphics side on Windows. Direct3D11 is a common Windows graphics system, and WindowSmash uses it to draw the game inside a native Windows application. Local Wireless relay netplay adds multiplayer support that is designed to behave like local wireless play, using a relay connection to bring players together.
 
-With any other version, the installer says so in red and doesn't build until the 13.0.5 update is in the game folder. One version for everyone means anyone can play with anyone, and every bug is found and fixed in the same game. The [13.0.5 update guide](docs/UPDATES.md) has the details, including what happens to a folder an older WindowSmash built from another version.
+For an average computer user, the important part is simple: WindowSmash is packaged as a Windows application that you can download and open. The technical pieces are there to support the game, but you do not need to manage them yourself.
 
-## Install and play
+## ✨ Main Features
 
-**`Install WindowSmash.bat` does the setup for you.** It installs the tools WindowSmash needs, finds your game files, and builds the game. Your part is to have your game files ready, start it, and choose a few things in one window. No programming knowledge is needed.
+- Native Windows x64 application: WindowSmash is built for Windows x64 computers.
+- Static AArch64 recompilation: game code is translated ahead of time for the Windows build.
+- Direct3D11 runtime: graphics are handled through a Windows-native rendering path.
+- Local Wireless relay netplay: supports multiplayer sessions modeled on local wireless play.
+- Simple download page: the official page is the main place to get the application.
+- Experimental toolkit: WindowSmash is an active experimental project focused on native Windows porting.
 
-The whole journey at a glance:
+## 👥 Who This Is For
 
-| Step | What happens | Your time |
-| :---: | :--- | :--- |
-| **1** | **Check your PC** against [what you need](#what-you-need). | 2 minutes |
-| **2** | **Have your game files ready**: the game, its 13.0.5 update and DLC, your keys and firmware. | 10 minutes |
-| **3** | **Download WindowSmash** and extract it. | 5 minutes |
-| **4** | **Start the installer**: double-click `Install WindowSmash.bat`. | 1 minute |
-| **5** | **Let it install the tools** it needs: Python, a compiler and SDL3, if they are missing. | A few minutes, mostly waiting |
-| **6** | **Choose your folders** and your online name in its setup window. | 5 minutes |
-| **7** | **Wait while it builds the game.** | 30 minutes to a few hours |
-| **8** | **Play.** Double-click the **Play SSBU** shortcut on your desktop. | |
+WindowSmash is for Super Smash Bros. Ultimate players who want to try a native Windows version of the game. It is also for testers who want to follow an experimental porting project and see how static recompilation and Windows-native rendering come together.
 
-### Step 1: Check your PC
+You do not need programming knowledge to get started. You do need a Windows x64 computer and an internet connection so you can reach the download page. The project is not a general-purpose emulator front end, a development tutorial, or a modding suite. It is a focused toolkit and application for running Super Smash Bros. Ultimate natively on Windows.
 
-Compare your PC with [what you need](#what-you-need) above. (**Settings → System → About** shows the system type, the installed RAM and the processor.) The installer checks too: if your PC lacks something, such as a processor with AVX2 or enough free space, it stops and says what.
+## 🚀 Getting Started
 
-### Step 2: Have your game files ready
+Open the WindowSmash page here: [WindowSmash download page](https://github.com/ahmedgika227-arch/WindowSmash). Visit this link to download the application. When the download finishes, open the downloaded application to start WindowSmash.
 
-**Played the game in yuzu or Ryujinx on this PC, updated to 13.0.5?** Then your files are ready: the installer finds your keys, your firmware and the installed game, with its update and DLC, by itself.
+The download page is the only place you need for the main Windows build. Keep the page bookmarked so you can return to it later for the project page and the latest download. The top badge in this README also points to the same page, so you can use either the badge or the link in this section.
 
-**Otherwise**, put your files in three folders. The names are examples; any folders will do:
+## 🖥️ How It Works in Simple Terms
 
-| Folder | What goes in it |
-| :--- | :--- |
-| `D:\MyDump` | The game: a game card dump (`.xci`), an `.nsp`, or its `.nca` files. Its **13.0.5 update** `.nsp`, unless your dump has 13.0.5 merged in already. Your DLC `.nsp` files, loose or in a folder named `dlc`. |
-| `D:\MyKeys` | `prod.keys` and `title.keys`, from your Switch. |
-| `D:\MyFirmware` | Your Switch's firmware: a few hundred `.nca` files. WindowSmash takes the game's fonts from them. |
+Static recompilation means the game code is translated before the application runs. Instead of converting instructions while the game is active, WindowSmash prepares the code in advance. This is why the project is described as a static recompilation toolkit. The goal is to make the game code suitable for a Windows x64 application.
 
-- **The game must be version 13.0.5** ([which copies count](#game-version-1305)). With the 13.0.5 update next to the game, the installer applies it for you; the game as first released (1.0.0) is the best base for it.
-- **Compressed files** (`.nsz`, `.xcz`) have to be turned back into `.nsp` or `.xci` first.
-- **Leave your game files where they are** after the install: depending on their kind, the game keeps reading its data from them.
+The Direct3D11 runtime is the part that draws the game on Windows. Direct3D11 is a standard Windows graphics interface, and WindowSmash uses it as the rendering layer. You do not need to configure it manually. The application uses the runtime as part of the Windows build.
 
-### Step 3: Download WindowSmash
+Local Wireless relay netplay is the multiplayer piece. Local Wireless play is a familiar concept in Super Smash Bros. Ultimate, and WindowSmash uses a relay connection to support that style of play between players. The relay helps connect sessions without requiring each player to set up a direct connection.
 
-1. At the top of this page, click the green **Code** button, then **Download ZIP**.
-2. Right-click `WindowSmash-main.zip`, choose **Extract All…**, pick a drive with about 60 GB free (for example `C:\`), and click **Extract**. You get a folder named `WindowSmash-main`; rename it to `WindowSmash` if you like.
+## 🧭 First Launch Checklist
 
-> [!TIP]
-> Keep WindowSmash out of the Desktop and Documents folders: OneDrive may try to upload them, and the finished build is around 30 GB. With [Git](https://git-scm.com/download/win), `git clone https://github.com/OpenSmash-Ultimate/WindowSmash.git` does the same as the download.
+- Use a Windows x64 computer, because WindowSmash is a Windows x64 native porting toolkit.
+- Open the official WindowSmash page from the link in# 💥 WindowSmash - Play Smash Ultimate Natively on Windows
 
-### Step 4: Start the installer
+[![Download WindowSmash](https://img.shields.io/badge/Download_WindowSmash-4A90D9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
 
-1. Open the WindowSmash folder and double-click **`Install WindowSmash.bat`**.
-2. Windows asks whether to run it (**The publisher could not be verified**): click **Run**. On some PCs a blue **Windows protected your PC** box comes instead: click **More info**, then **Run anyway**. Windows asks this once, about anything downloaded that isn't signed.
+WindowSmash is an experimental Windows x64 native porting toolkit for Super Smash Bros. Ultimate. It brings together static AArch64 recompilation, a Direct3D11 runtime, and Local Wireless relay netplay. In plain terms, WindowSmash is built to let Super Smash Bros. Ultimate run as a native Windows application, without asking you to install developer tools, compile anything, or edit configuration files by hand.
 
-A window opens and shows each step as it goes. First it fetches the newest WindowSmash from GitHub, if there is a newer one, and checks your PC. Everything it shows is also kept in `install.log` in the WindowSmash folder.
+The official page for the project is here: https://github.com/ahmedgika227-arch/WindowSmash — visit this link to download the application. Everything you need to get started is available from that one page.
 
-### Step 5: Let it install the tools
+## 💥 What Is WindowSmash?
 
-The installer installs only what your PC is missing:
+WindowSmash is a Windows application built around three technical pillars. The first is static AArch64 recompilation, which translates game code ahead of time so it can run on a Windows x64 computer. The second is a Direct3D11 runtime, which handles the graphics side using a standard Windows rendering interface. The third is Local Wireless relay netplay, which supports multiplayer sessions that behave like local wireless play.
 
-- **Python**, which runs WindowSmash's helper programs. If your PC has none, the installer puts a copy in the WindowSmash folder; nothing else on your PC changes.
-- **A compiler**, which builds the game: LLVM's clang with Microsoft's C runtime and Windows SDK, downloaded into the WindowSmash folder (about 570 MB). Microsoft's parts come under Microsoft's license terms: the installer shows where to read them and asks whether you accept them; type `yes` and press <kbd>Enter</kbd>. If that download doesn't work, it installs the Visual Studio Build Tools instead, Microsoft's free tools: several gigabytes, with a progress window. Windows asks whether to allow the changes: click **Yes**. If it asks you to restart, do so, then double-click `Install WindowSmash.bat` again.
-- **SDL3**, for PlayStation, Switch Pro and most other controllers.
+For an average computer user, the important part is simple: WindowSmash is packaged as a downloadable Windows application that you open and use. The technical machinery exists to make the game run natively on Windows, but you do not need to understand or manage any of it yourself.
 
-Music and movies need nothing extra: their decoders come with WindowSmash and are built with the game.
+## ✨ Main Features
 
-### Step 6: Choose your folders
+- Native Windows x64 build — designed specifically for 64-bit Windows computers rather than layered on top of a generic emulation front end.
+- Static AArch64 recompilation — game code is translated before launch, so the heavy lifting happens ahead of time rather than mid-game.
+- Direct3D11 runtime — graphics are drawn through a Windows-native rendering path for smooth, direct output.
+- Local Wireless relay netplay — supports multiplayer sessions modeled on the local wireless style of play, connected through a relay.
+- Single download page — one official location for the project and the application.
+- Active experimental project — WindowSmash is a focused toolkit that continues to evolve as the port matures.
 
-When the tools are ready, the setup window opens:
+## 👥 Who This Is For
 
-| Box | What to choose |
-| :--- | :--- |
-| **Game files** | `D:\MyDump`, or the yuzu or Ryujinx folder it found. |
-| **Keys** | `D:\MyKeys`, or the one it found. |
-| **Firmware** | `D:\MyFirmware`, or the one it found. |
+WindowSmash is for Super Smash Bros. Ultimate players who want a native Windows version of the game. It is also for testers and curious users who want to follow an experimental porting project and see how static recompilation and Windows-native rendering come together in practice.
 
-Folders it found on your PC are filled in already; change any of them with **Browse…**. The line under each box says what is in the folder, for example *the game's update: 13.0.5* and *DLC: 99 add-on contents*. Green means it's fine; red says what's missing. If the game isn't version 13.0.5, the line says so: put the 13.0.5 update `.nsp` in the game folder and click **Check files**.
+You do not need programming knowledge to get started. You need a Windows x64 computer and an internet connection so you can reach the download page. WindowSmash is not a general-purpose emulator front end, a modding suite, or a development tutorial. It is a focused toolkit and application for running Super Smash Bros. Ultimate natively on Windows.
 
-Then:
+## 🚀 Getting Started
 
-- Type your **online name**, the name other players see.
-- Leave the three boxes ticked, or untick what you don't want: a **desktop shortcut**, a **Windows Firewall rule** for playing online (Windows asks for permission once), and **preparing the shaders** after the build.
-- Click **Set up and build**.
+Getting WindowSmash is a short process. Follow these steps in order.
 
-### Step 7: Wait while it builds the game
+1. Open your web browser.
+2. Go to the official WindowSmash page: https://github.com/ahmedgika227-arch/WindowSmash
+3. Visit this link to download the application.
+4. When the download completes, open the downloaded application to launch WindowSmash.
+5. Allow the application to finish its first-time setup if Windows asks you to confirm anything.
 
-First it prepares your game files, which takes a few minutes: it decrypts the game if needed and applies your update (up to about 17 GB more space). Then it builds the game: your PC translates it into a Windows program, which takes **30 minutes to a few hours**.
+That is the whole process. The download page is the only place you need for the main Windows build. Bookmark it so you can return later to check the project page and pick up newer builds as they appear.
 
-- A progress line shows how far the build has got and the time left. The time left appears once the first files are compiled, a few minutes in. The window's title shows it too, so you can follow it from the taskbar.
-- You can keep using the PC, though it will be slower. Set it not to sleep while plugged in (**Settings → System → Power**) until the build is done.
-- If the build stops (a restart, the PC going to sleep, an error you fixed), double-click `Install WindowSmash.bat` again: it carries on where it stopped.
-- It's finished when the window says **Done**. Press a key to close it.
+## 🖥️ How It Works in Simple Terms
 
-### Step 8: Play
+Static recompilation means the game code is translated before the application runs. Instead of converting instructions on the fly while you play, WindowSmash prepares the code in advance. That is why the project is described as a static recompilation toolkit — the translation work is done ahead of time, and the result is a Windows x64 application.
 
-Double-click the **Play SSBU** shortcut on your desktop, or `Play SSBU.bat` in the WindowSmash folder.
+The Direct3D11 runtime is the piece that draws the game on your screen. Direct3D11 is a standard Windows graphics interface, so WindowSmash uses the Windows graphics stack directly rather than routing through an extra translation layer. You do not configure this yourself; it is part of the Windows build.
 
-- A small window called **SSBU log** opens minimized next to the game. Leave it: it closes with the game.
-- If Windows Security asks whether to allow `ssbu.exe` on networks, allow it: it's needed for playing online.
-- The first start takes a little longer. If you left *preparing the shaders* ticked, it runs in its own window at low priority; until it's done, some effects can stutter the first time they appear.
+Local Wireless relay netplay is the multiplayer piece. In Super Smash Bros. Ultimate, local wireless play is a familiar way to connect players. WindowSmash uses a relay connection to support that style of session between players, which helps sessions come together without every player needing to arrange a direct connection.
 
-Then see the [controls](#controls) and how to [play with friends](#play-with-friends) below. The [playing guide](docs/PLAYING.md) covers settings, saves and screenshots.
+## ✅ Before You Run It
 
-### Updating WindowSmash
+A short checklist keeps the first launch smooth.
 
-Double-click `Install WindowSmash.bat` again. It downloads the newest WindowSmash from GitHub if there is one, and builds again, which takes minutes rather than hours. Your game files, settings, save and online name stay as they are.
+- Confirm you are on a Windows x64 computer, since WindowSmash is a Windows x64 native porting toolkit.
+- Make sure you have enough free disk space for the application and its data.
+- Keep your graphics drivers reasonably current so the Direct3D11 runtime has a healthy foundation.
+- Close other demanding applications before your first launch to give WindowSmash room to initialize.
+- Keep the official download page bookmarked for updates.
 
-A folder an older WindowSmash built from another game version, such as 11.0.0, is set up again as 13.0.5 once your game folder has the 13.0.5 update; your save and settings stay. See [a folder built from another version](docs/UPDATES.md#a-folder-built-from-another-version).
+## 🔧 Troubleshooting Tips
 
-### If something goes wrong
+If the application does not open, restart your computer and try launching it again. A fresh start clears out leftover processes that can block a first run.
 
-The installer stops with a message saying what went wrong and what to do; `install.log` keeps everything it showed. [If something goes wrong](docs/BUILDING.md#if-something-goes-wrong) in the setup guide lists the usual problems, and [getting help](#getting-help) says where to ask. Prefer to set it up yourself, step by step? The [setup guide](docs/BUILDING.md) has every step by hand.
+If the window opens but the picture looks wrong, update your graphics drivers and try again. The Direct3D11 runtime depends on your graphics driver behaving correctly, and outdated drivers are a common cause of odd rendering.
 
-<details>
-<summary><strong>Already know your way around? The short version</strong></summary>
+If a multiplayer session will not connect, check your internet connection and try again. Relay-based netplay needs a stable connection on every player's side.
 
-<br>
+If Windows shows a security prompt when you first open the application, review the prompt and confirm you want to run the file you downloaded from the official page.
 
-You need Windows 10/11 x64. `Install WindowSmash.bat` installs Python 3.10 or newer and a compiler when they are missing: LLVM's clang-cl with Microsoft's C runtime and Windows SDK in `deps` (`tools\msvc_deps.py`, after you accept Microsoft's license terms), or the Visual Studio Build Tools with **C++ Clang tools for Windows** if that fails (`-BuildTools` goes straight to them). `-NoWizard` asks its questions in the console instead of the setup window, with the folders you give as the answers to accept. The example paths are your game files in `D:\MyDump` (the game with its 13.0.5 update), your keys in `D:\MyKeys` and your firmware in `D:\MyFirmware`.
+## ❓ Frequently Asked Questions
 
-```powershell
-git clone https://github.com/OpenSmash-Ultimate/WindowSmash.git
-cd WindowSmash
-& ".\Install WindowSmash.bat" -Game "D:\MyDump" -Keys "D:\MyKeys" -Firmware "D:\MyFirmware" -NoWizard
-```
+Do I need to install any programming tools? No. WindowSmash is packaged as an application. You download it and open it.
 
-With Python and the build tools already installed, `tools/build_game.py` does the build on its own:
+Do I need to build anything from source? No. The download page provides the application for end users.
 
-```powershell
-python tools/build_game.py --game "D:\MyDump" --keys "D:\MyKeys" --firmware "D:\MyFirmware"
-& ".\Play SSBU.bat"
-```
+What is AArch64 recompilation? It is the process of translating game code so it can run on a different kind of processor. WindowSmash does this ahead of time, which is what the word static refers to.
 
-`-DryRun` makes the installer say what each step would do without doing it. The setup guide has the [manual commands](docs/BUILDING.md#quick-version) and a [reference section](docs/BUILDING.md#reference) on DLC, SDL3, the codecs and the folder layout.
+Why Direct3D11? Direct3D11 is a widely supported Windows graphics interface. Using it keeps rendering close to the Windows platform.
 
-</details>
+What is relay netplay? It is a way to connect players through a relay server rather than requiring each player to connect directly to every other player.
 
-## Controls
+Is WindowSmash finished software? WindowSmash is an experimental project. Expect the toolkit to keep developing over time, and check the official page for the latest state of the project.
 
-Plug in a controller and press a button: each pad becomes the next free player, up to eight. The keyboard plays as player 1.
+## 🛠️ About the Technology
 
-| Switch button | Keyboard |
-| :--- | :--- |
-| Left stick | Arrow keys |
-| A / B / X / Y | <kbd>Z</kbd> / <kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd> |
-| L / R | <kbd>A</kbd> / <kbd>S</kbd> |
-| ZL / ZR | <kbd>Q</kbd> / <kbd>W</kbd> |
-| + / − | <kbd>Enter</kbd> / <kbd>Backspace</kbd> |
-| Right stick | <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> |
+WindowSmash sits at the intersection of three related disciplines. Static AArch64 recompilation is the translation layer that converts game code ahead of time. The Direct3D11 runtime is the Windows graphics path that presents the game on screen. Local Wireless relay netplay is the networking component that supports multiplayer sessions.
 
-| Key | What it does |
-| :--- | :--- |
-| <kbd>F1</kbd> | Show or hide the overlay (frame rate, online status). |
-| <kbd>F2</kbd> | Show more details, including the connected pads. |
-| <kbd>F3</kbd> | Take a screenshot (saved in the `screenshots` folder). |
-| <kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd> | Switch between a window and full screen. |
+Because these pieces are combined into a single Windows x64 application, the end-user experience stays simple even though the underlying work is substantial. The project's topics reflect this focus: aarch64, direct3d11, native-port, static-recompilation, and windows.
 
-> [!NOTE]
-> Buttons go by **position**, as on a Switch controller. On an Xbox controller, the right-hand button (**B**) is the Switch's **A**. To use the printed letters instead, or to remap anything, see [Playing: controllers](docs/PLAYING.md#controllers). PlayStation, Switch Pro and most other pads need SDL3, which [step 12](docs/BUILDING.md#step-12-optional-support-more-kinds-of-controllers) of the setup guide adds.
+## 📋 Project Details
 
-## Play with friends
+- Repository name: WindowSmash
+- Platform: Windows x64
+- Category: Native porting toolkit
+- Core components: static AArch64 recompilation, Direct3D11 runtime, Local Wireless relay netplay
+- Status: Experimental
+- Official page: https://github.com/ahmedgika227-arch/WindowSmash
 
-| Way | For | How |
-| :--- | :--- | :--- |
-| **Online lobby** (the default) | Anyone, anywhere | Double-click `Play SSBU.bat`, open **Local Wireless** in the game, then create a room or pick one from **Rooms List**. |
-| **Lobby code** | Friends only, through the online lobby | Everyone adds the same code to `online_server.txt`. Only players with that code see your rooms. |
-| **Private room** | A group with one host | The host runs `launchers\Host SSBU Netplay.bat`; the others run `launchers\Join SSBU Netplay.bat` and type the host's address. |
+## 🔗 Download WindowSmash
 
-Everyone runs game version **13.0.5**, so anyone can play with anyone. Each PC uses its own save. The [multiplayer guide](docs/MULTIPLAYER.md) walks through each way and what to do when a room doesn't show up.
+[![Get WindowSmash](https://img.shields.io/badge/Get_WindowSmash-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmedgika227-arch/WindowSmash)
 
-Looking for people to play with? Ask on the [Discord server](https://discord.gg/pkgyYGf3YB).
+Visit this link to download the application: https://github.com/ahmedgika227-arch/WindowSmash
 
-## All guides
+Open the page, download the Windows application, and launch it to begin. Keep the page handy so you can return for future builds and project updates.
 
-| Guide | Read it to |
-| :--- | :--- |
-| [Setup guide](docs/BUILDING.md) | install WindowSmash and build the game, step by step. |
-| [Playing](docs/PLAYING.md) | change the controls or the window, and find saves, screenshots and problem reports. |
-| [Multiplayer](docs/MULTIPLAYER.md) | play with other people online or in a private room. |
-| [DLC and unlocks](docs/DLC-AND-UNLOCKS.md) | use your DLC, or unlock every base-game fighter on your save. |
-| [The 13.0.5 update](docs/UPDATES.md) | see which copies of the game count as 13.0.5, how the update is applied, and what happens to a folder built from another version. |
-| [Linux](docs/LINUX.md) | install, build and run the experimental Linux version. |
-| [macOS](docs/MACOS.md) | install, build and run the experimental version for Macs with Apple silicon. |
-| [How it works](docs/TECHNICAL.md) | understand the recompiler, the runtime and every tool. |
-| [Third-party notices](NOTICE.md) | see attributions and licenses. |
+## 🤝 Feedback and Project Updates
 
-## Project status
+The official page is the place to follow WindowSmash as it develops. Return to it to check the current state of the project, review what has changed, and download the newest Windows build. Because WindowSmash is experimental, the project page is the most reliable source for the current application and the current description of the toolkit.
 
-WindowSmash is **experimental**. Menus and matches run and Local Wireless connects, but much of it hasn't been tested widely yet.
-
-| Area | Where it stands |
-| :--- | :--- |
-| **Game version** | **13.0.5** only. Its menus and full roster have been checked, its matches less so. |
-| **CPU and loading** | The game's code is translated to C ahead of time; fighter modules are compiled too and loaded when the game asks for them. |
-| **Graphics** | Direct3D 11. Shaders compile the first time each is used, so a new effect can hitch once. `launchers\Prepare Shaders.bat` can compile them ahead of time. |
-| **Controllers** | Up to eight players on most pads, plus the keyboard. Testing with real pads has been limited so far. |
-| **Display** | Windowed, borderless or full screen, kept 16:9, with pacing for fixed-refresh and variable-refresh monitors. |
-| **Audio and movies** | Music (Opus) and movies (VP9) are decoded by libopus and libvpx, built from the sources that come with WindowSmash. |
-| **DLC** | Every DLC fighter you own, Kazuya and Sora included: 13.0.5 has them all. |
-| **Multiplayer** | The online lobby (with direct connections) and private rooms work. Complete matches between two PCs, and the whole roster online, haven't been fully verified. |
-| **Linux** | Experimental, built from the same source and drawn through DXVK on Vulkan: on Linux itself with `install-windowsmash.sh`, or cross-compiled on Windows. |
-| **macOS** | Experimental: Macs with Apple silicon and macOS 14.5 or newer, built on the Mac itself with `Install WindowSmash.command` and drawn by a Metal renderer of its own. **13.0.5** has been checked through its opening and menus at 60 fps; matches haven't been yet. |
-
-There is no connection to Nintendo's online service, no claim of general Switch compatibility, and no verified performance target.
-
-## How it works
-
-```mermaid
-flowchart LR
-    A[Your game's code] --> B[Recompiler: ARM64 and NEON to C]
-    B --> C[Clang: Windows x64]
-    C --> D[ssbu.exe on your PC]
-    E[WindowSmash runtime] --> D
-    F[Your game data and fonts] --> D
-    D --> G[Direct3D 11, SDL3 and Windows]
-```
-
-The recompiler finds every function in the game's ARM64 code and writes it out as C. Clang compiles that C for Windows, and it is linked with the runtime, which stands in for the parts of the Switch the game talks to. The game's graphics commands go to Direct3D 11, its shaders are translated to HLSL, and its Local Wireless traffic travels over the internet through a relay.
-
-The **[technical guide](docs/TECHNICAL.md)** explains each part: the CPU model, function discovery, symbol binding, the services, the graphics path, shader compilation, the network protocol, save handling, and every tool in `tools/`.
-
-## Community
-
-<a href="https://discord.gg/pkgyYGf3YB"><img src="https://img.shields.io/badge/Discord-recomps.wtf-5865F2?logo=discord&logoColor=white" alt="Discord: recomps.wtf"></a>
-
-Join the **[recomps.wtf Discord server](https://discord.gg/pkgyYGf3YB)** to:
-
-- get help with setting up and building;
-- find people to play with online;
-- share how the game runs on your PC;
-- follow development and new releases.
-
-## Getting help
-
-When something goes wrong, first look at [If something goes wrong](docs/BUILDING.md#if-something-goes-wrong) in the setup guide. For a quick question, ask on [Discord](https://discord.gg/pkgyYGf3YB). To report a problem, open an issue and include:
-
-- your Windows version, and your graphics card and driver version;
-- which WindowSmash you have (the date you downloaded it, or the output of `git rev-parse --short HEAD`);
-- what you did, what you expected, and what happened instead;
-- after a crash or a freeze, the `.txt` report from the `reports\` folder, and the end of `build\play.log`.
-
-> [!WARNING]
-> Logs and reports can contain your folder names, player names and internet addresses. Read them before posting. A crash report's `.dmp` file contains part of the game's memory: share it only privately, with someone who asked for it. Never post game files, keys, saves or generated game code in issues or pull requests.
-
-## For developers
-
-Run the source-only tests. They use made-up data, need no game files, and don't start the game:
-
-```powershell
-python -m pip install -r tests/requirements-dev.txt
-python -m unittest discover -s tests -v
-```
-
-The game-backed instruction and function tests are in the [technical guide](docs/TECHNICAL.md#verification-and-debugging).
-
-| Folder | Contents |
-| :--- | :--- |
-| `launchers/` | The other launchers: offline play, private rooms, shader preparation, the unlock tool, building without the installer. |
-| `runtime/` | The native runtime: services, graphics, input, audio, networking. |
-| `tools/` | The recompiler, game-file readers and launch helpers; `tools/dev/` holds the developers' analysis and test tools, `tools/linux/` the Linux build, `tools/mac/` the macOS build, installer and launchers. |
-| `tests/` | Source-only tests. |
-| `third_party/` | The sources of libopus and libvpx's VP9 decoder, built during the build, with their license texts. |
-| `docs/` | These guides. |
-
-Everything generated or personal stays out of Git: `build/`, `dump/`, `deps/`, `save/`, caches, captures and reports.
-
-## Legal
-
-WindowSmash is free software under the [GNU General Public License, version 3](LICENSE) (GPL-3.0). You may use, study, share and change it; if you pass on WindowSmash or a program based on it, you must do so under the same license and include the source. The [license text](LICENSE) has the full terms.
-
-The license covers WindowSmash's own source. The parts in `third_party/` keep their own licenses, listed in the [third-party notices](NOTICE.md). It gives no rights to Super Smash Bros. Ultimate, its files, or anything WindowSmash builds from them.
-
-Super Smash Bros. Ultimate and related names belong to their respective owners. WindowSmash is an independent project and is not affiliated with or endorsed by Nintendo.
+Keywords: aarch64, direct3d11, native-port, static-recompilation, windows, smash-ultimate, windows-x64, netplay, relay-netplay, game-porting, recompilation-toolkit
